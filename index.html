@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>On The Car Café & Restaurant</title>
+    
+    <link rel="icon" type="image/png" href="Gemini_Generated_Image_syadkysyadkysyad.png">
+
+    <style>
+        /* Modern Reset & Base Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-color: #4a2c11; /* Rich Coffee Brown */
+            --secondary-color: #d4a373; /* Warm Accent Caramel */
+            --dark-color: #1f1207;
+            --light-bg: #fdfaf6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 2rem;
+        }
+
+        /* Logo Styling */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            color: var(--light-bg);
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--light-bg);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* New Storefront Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(31, 18, 7, 0.5), rgba(31, 18, 7, 0.65)), url("WhatsApp Image 2026-06-04 at 12.12.31 PM.jpeg") no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            color: #f5eae2;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+            font-weight: 400;
+        }
+
+        .cta-btn {
+            background-color: var(--secondary-color);
+            color: var(--dark-color);
+            padding: 0.9rem 2.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: #e6b88a;
+        }
+
+        /* Menu Section Dashboard */
+        .menu-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* Category Filter Tabs */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background-color: #ebdcd0;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Grid Layout for Menu Books */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid #eee;
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            background-color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* Fixes for sideways-oriented menu images */
+        .image-container img.rotate-image {
+            transform: rotate(90deg);
+            object-fit: contain;
+            width: 140%;
+            height: 140%;
+        }
+
+        .menu-card:hover .image-container img:not(.rotate-image) {
+            transform: scale(1.05);
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+            text-align: center;
+            background: #fff;
+            border-top: 3px solid var(--secondary-color);
+            margin-top: auto;
+        }
+
+        .menu-info h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #d4a373;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .image-container {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <nav class="navbar">
+            <a href="#home" class="logo-container">
+                <img src="Gemini_Generated_Image_syadkysyadkysyad.png" alt="On The Car Logo" class="logo-img">
+                <div class="logo-text">ON THE CAR <span>CAFÉ</span></div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to On The Car Café</h1>
+        <p>Experience our unique vibrant atmosphere, exceptional service, and look through our extensive menu right below.</p>
+        <a href="#menu" class="cta-btn">Explore Menu</a>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Explore Our Delicious Menu</h2>
+        
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Show All</button>
+            <button class="tab-btn" onclick="filterMenu('cold')">Cold Drinks & Juices</button>
+            <button class="tab-btn" onclick="filterMenu('hot')">Hot Beverages</button>
+            <button class="tab-btn" onclick="filterMenu('sweets')">Desserts & Shakes</button>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card" data-category="hot">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.26 PM.jpeg" alt="Coffee Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Coffee / القهوة</h3>
+                    <p>Turkish coffee, French variations, Espressos, and classic Lattes</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.28 PM (3).jpeg" alt="Cocktails Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Cocktails / كوكتيل</h3>
+                    <p>Signature custom blends, yogurt drinks, & fruit mixes</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.28 PM (2).jpeg" alt="Cold Drinks Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Cold Drinks / المشروبات الباردة</h3>
+                    <p>Refreshing Sun Shines and artisan Mojitos</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img class="rotate-image" src="WhatsApp Image 2026-06-03 at 5.42.28 PM (1).jpeg" alt="Iced Cubs Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Iced Cubs / مكعبات الثلج</h3>
+                    <p>Chilled specialty iced teas, mochas, and coffees</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="sweets">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.28 PM.jpeg" alt="Dessert Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Desserts / الحلويات</h3>
+                    <p>Molten Cakes, Brownies, Cheese Cakes, and sweet treaties</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="sweets">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.27 PM (2).jpeg" alt="Milk Shake Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Milk Shakes / ميلك شيك</h3>
+                    <p>Thick, creamy shakes from classic vanilla to Oreo & Lotus</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img class="rotate-image" src="WhatsApp Image 2026-06-03 at 5.42.27 PM (1).jpeg" alt="Smoothie Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Smoothies / سموذي</h3>
+                    <p>Icy blended fruit recipes made to vitalize your day</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img class="rotate-image" src="WhatsApp Image 2026-06-03 at 5.42.27 PM.jpeg" alt="Fresh Juice Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Fresh Juices / عصائر طازجة</h3>
+                    <p>Pure squeezed local fruits, Avocado cocktails, & seasonal items</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img class="rotate-image" src="WhatsApp Image 2026-06-03 at 5.42.26 PM (3).jpeg" alt="Frappe Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Frappes / فرابيه</h3>
+                    <p>Premium ice-blended coffee frappes served with whipped cream</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="cold">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.26 PM (2).jpeg" alt="Soft Drinks Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Soft Drinks / مشروبات غازية</h3>
+                    <p>Sodas, Fayrouz, Schweppes, Red Bull, and mineral water</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="hot">
+                <div class="image-container">
+                    <img src="WhatsApp Image 2026-06-03 at 5.42.26 PM (1).jpeg" alt="Hot Drinks Menu">
+                </div>
+                <div class="menu-info">
+                    <h3>Hot Drinks / مشروبات ساخنة</h3>
+                    <p>Traditional teas, herbal remedies, Sahlab, and winter ciders</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="footer">
+        <p>&copy; 2026 On The Car Café & Restaurant. All Rights Reserved.</p>
+        <p style="margin-top: 0.5rem; color: #8c6847;">Premium Quality & Good Times.</p>
+    </footer>
+
+    <script>
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            if(window.event && window.event.target) {
+                window.event.target.classList.add('active');
+            }
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
